@@ -13,6 +13,7 @@ const PAGES: [label: string, href: string][] = [
   ["Top stories", "/"],
   ["For you", "/for-you"],
   ...Object.entries(CATEGORIES).map(([slug, label]): [string, string] => [label, `/${slug}`]),
+  ["Learn — engineering deep dives, one a week", "/learn"],
   ["Buzz — engineers on Bluesky & Mastodon", "/buzz"],
   ["Trending repos", "/repos"],
   ["Release radar", "/releases"],

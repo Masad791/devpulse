@@ -12,6 +12,7 @@ const TOPICS = [
 
 const SECTIONS = [
   { href: "/", label: "News" },
+  { href: "/learn", label: "Learn" },
   { href: "/buzz", label: "Buzz", live: true },
   { href: "/skills", label: "Skills" },
   { href: "/repos", label: "Repos" },

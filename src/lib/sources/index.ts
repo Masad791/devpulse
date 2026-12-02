@@ -1,5 +1,6 @@
 // The source registry. Adding a source = write an adapter returning RawArticle[] and list it here.
-// Most are RSS/Atom feeds: one line each — [name, feed url, topics every post belongs to].
+// Most are RSS/Atom feeds: one line each — [name, feed url, topics every post belongs to, titles to keep].
+import { ENGINEERING_TITLE } from "../learn";
 import type { Category, Source } from "../types";
 import { devto } from "./devto";
 import { hackerNews, hnSkills } from "./hackernews";
@@ -7,7 +8,7 @@ import { lobsters } from "./lobsters";
 import { hfPapers } from "./papers";
 import { rssSource } from "./rss";
 
-const FEEDS: [string, string, Category[]?][] = [
+const FEEDS: [string, string, Category[]?, RegExp?][] = [
   // AI
   ["Hugging Face Blog", "https://huggingface.co/blog/feed.xml", ["ai"]],
   ["OpenAI News", "https://openai.com/news/rss.xml", ["ai"]],
@@ -18,8 +19,8 @@ const FEEDS: [string, string, Category[]?][] = [
   ["Cloudflare Blog", "https://blog.cloudflare.com/rss/", ["system-design"]],
   ["Netflix Tech Blog", "https://netflixtechblog.com/feed", ["system-design"]],
   ["Meta Engineering", "https://engineering.fb.com/feed/", ["system-design"]],
-  ["Stripe Blog", "https://stripe.com/blog/feed.rss"],
-  ["Discord Blog", "https://discord.com/blog/rss.xml"],
+  ["Stripe Blog", "https://stripe.com/blog/feed.rss", ["system-design"], ENGINEERING_TITLE],
+  ["Discord Blog", "https://discord.com/blog/rss.xml", ["system-design"], ENGINEERING_TITLE],
   ["Dropbox Tech", "https://dropbox.tech/feed", ["system-design"]],
   ["Pinterest Engineering", "https://medium.com/feed/pinterest-engineering", ["system-design"]],
   ["Airbnb Engineering", "https://medium.com/feed/airbnb-engineering", ["system-design"]],
@@ -58,7 +59,8 @@ const FEEDS: [string, string, Category[]?][] = [
   ["Android Developers", "https://android-developers.googleblog.com/atom.xml", ["mobile"]],
   ["Flutter", "https://medium.com/feed/flutter", ["mobile"]],
   // Open source
-  ["GitHub Open Source", "https://github.blog/open-source/feed/", ["open-source"]],
+  // Whole blog (every category feed redirects here): no topic hint, keyword-tagged by categorize() only.
+  ["GitHub Blog", "https://blog.github.com/feed/"],
   ["LWN.net", "https://lwn.net/headlines/rss", ["open-source"]],
   // Career & engineering practice
   ["Pragmatic Engineer", "https://newsletter.pragmaticengineer.com/feed", ["career"]],
@@ -66,7 +68,6 @@ const FEEDS: [string, string, Category[]?][] = [
   ["Will Larson", "https://lethain.com/feeds/", ["career"]],
   ["Kent Beck", "https://tidyfirst.substack.com/feed", ["engineering"]],
   ["Martin Fowler", "https://martinfowler.com/feed.atom", ["engineering"]],
-  ["GitHub Engineering", "https://github.blog/engineering/feed/", ["engineering"]],
   ["Julia Evans", "https://jvns.ca/atom.xml", ["engineering"]],
 ];
 
@@ -76,5 +77,5 @@ export const SOURCES: Source[] = [
   devto,
   lobsters,
   hfPapers,
-  ...FEEDS.map(([name, url, categories]) => rssSource(name, url, categories)),
+  ...FEEDS.map(([name, url, categories, keep]) => rssSource(name, url, categories, keep)),
 ];

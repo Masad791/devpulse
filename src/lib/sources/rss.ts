@@ -24,10 +24,10 @@ function findImage(it: Node): string | undefined {
 }
 
 /** Handles both RSS 2.0 (<item>) and Atom (<entry>) — the two formats engineering blogs use. */
-export function parseFeed(xml: string, source: string, categories?: Category[]): RawArticle[] {
+export function parseFeed(xml: string, source: string, categories?: Category[], keep?: RegExp): RawArticle[] {
   const doc = parser.parse(xml);
   const items: Node[] = doc.rss?.channel?.item ?? doc.feed?.entry ?? [];
-  return items.slice(0, 10).flatMap((it) => {
+  return items.filter((it) => !keep || keep.test(text(it.title))).slice(0, 10).flatMap((it) => {
     const links = (it.link as unknown[]) ?? [];
     // RSS: <link>url</link>. Atom: <link href="url" rel="alternate"/>.
     const atomLink = nodes(links).find((l) => (l["@_rel"] ?? "alternate") === "alternate");
@@ -52,7 +52,7 @@ export function parseFeed(xml: string, source: string, categories?: Category[]):
   });
 }
 
-export const rssSource = (name: string, url: string, categories?: Category[]): Source => ({
+export const rssSource = (name: string, url: string, categories?: Category[], keep?: RegExp): Source => ({
   name,
-  fetch: async () => parseFeed(await getText(url), name, categories),
+  fetch: async () => parseFeed(await getText(url), name, categories, keep),
 });

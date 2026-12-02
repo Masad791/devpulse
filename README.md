@@ -14,6 +14,7 @@ Open-source tech news for builders: **AI & ML, system design, DevOps, cloud, web
 - **Story clustering**: the same story on HN, Lobsters and a blog becomes one entry — "also on Lobsters", with comments counted across all of them.
 - **Search** every story ever collected (Postgres full-text: `postgres vector`, `"system design"`, `rust -async`), from the search page or **Ctrl+K** anywhere.
 - **Buzz**: posts from 20 well-known engineers on Bluesky + trending tech posts on Mastodon, live ("N new posts").
+- **Learn** (`/learn`): one engineering deep dive a week from Cloudflare, Stripe, Discord, Netflix and 6 other company blogs, eight classics to start with, and a weekly reading streak kept in your browser.
 - **AI Skills** (`/skills`): trending agent skills by installs (skills.sh), new skill repos on GitHub, and skill news, with its own RSS feed.
 - **Release radar**: latest stable release of 42 tools — Next.js, React, Node, Rust, Go, Kubernetes, Claude Code, Ollama…
 - **Trend radar**: which technologies are being written about more or less this week, with 28-day sparklines.
