@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { getFeed, getStatus } from "@/lib/feed";
+import { NOINDEX } from "@/lib/seo";
 
 export const dynamic = "force-dynamic"; // a status page must never show a cached "all good"
-export const metadata: Metadata = { title: "Status" };
+export const metadata: Metadata = { title: "Status", robots: NOINDEX };
 
 export default async function StatusPage() {
   const [status, feed] = await Promise.all([getStatus(), getFeed()]);

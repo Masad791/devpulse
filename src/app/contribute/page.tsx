@@ -19,7 +19,7 @@ import {
 } from "@/lib/sources/github";
 
 export const metadata: Metadata = {
-  title: "Contribute to open source",
+  title: "Good First Issue Finder: Open Source Issues on GitHub",
   description: "Find good first issues, help wanted and hacktoberfest issues on GitHub, filtered by language and label.",
 };
 

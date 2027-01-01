@@ -16,10 +16,16 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "DevPulse — tech news for builders", template: "%s · DevPulse" },
+  title: { default: "DevPulse: Developer News Today, from 54 Sources", template: "%s · DevPulse" },
   description:
-    "AI models, system design, DevOps, cloud, security and software engineering news from Hacker News, Dev.to, Lobsters, 50 engineering blogs, and what engineers are saying on Bluesky and Mastodon.",
-  alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: "DevPulse — top stories" }] } },
+    "Today's top developer news in one ranked list: AI agents, agent skills, DevOps, security and system design from Hacker News, Dev.to and 50 engineering blogs.",
+  // "./" resolves to the page being rendered, without its query string: every page gets its own canonical URL from here.
+  // A page that sets its own `alternates` replaces this object, so it must repeat the canonical.
+  openGraph: { type: "website", siteName: "DevPulse", locale: "en_US", url: "./" },
+  alternates: {
+    canonical: "./",
+    types: { "application/rss+xml": [{ url: "/rss.xml", title: "DevPulse — top stories" }] },
+  },
   appleWebApp: { capable: true, title: "DevPulse", statusBarStyle: "black-translucent" },
 };
 

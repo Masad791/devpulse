@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { SavedList } from "@/components/saved-list";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Reading list" };
+export const metadata: Metadata = { title: "Reading list", robots: NOINDEX };
 
 export default function SavedPage() {
   return (

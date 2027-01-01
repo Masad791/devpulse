@@ -7,7 +7,7 @@ import { BLOG_COUNT, CLASSICS, blogOf, discussion, weeklyPick } from "@/lib/lear
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
-  title: "Learn",
+  title: "Best Engineering Blog Posts to Read This Week",
   description: "One engineering deep dive a week from Cloudflare, Stripe, Discord, Netflix and other company blogs.",
 };
 

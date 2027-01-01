@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { getBuzz, getFeed, getMostRead, getTermTrends, getTrends } from "@/lib/feed";
+import { collectionPage } from "@/lib/json-ld";
 import { paginate } from "@/lib/pipeline";
 import { CATEGORIES, type Category, type SourceStatus, type Trend } from "@/lib/types";
 import { ArticleList } from "./article-list";
 import { AutoRefresh } from "./auto-refresh";
+import { JsonLd } from "./json-ld";
 import { Pagination } from "./pagination";
 import { PostCard } from "./post-card";
 
@@ -25,6 +27,7 @@ export async function FeedView({ topic, page, lead }: { topic?: Category; page: 
   return (
     <main className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_300px]">
       <AutoRefresh />
+      <JsonLd data={collectionPage(topic ? CATEGORIES[topic] : "Top stories", hrefFor(page), result.articles)} />
       <section aria-label="Articles">
         <div className="mb-2 flex items-baseline justify-between gap-4">
           <h1 className="text-xl font-semibold tracking-tight">{topic ? CATEGORIES[topic] : "Top stories"}</h1>

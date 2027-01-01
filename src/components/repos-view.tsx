@@ -2,6 +2,7 @@ import Link from "next/link";
 import { hrefWith, Pills } from "@/components/filters";
 import { NavSelect } from "@/components/nav-select";
 import { count, timeAgo } from "@/lib/format";
+import { repoSeo } from "@/lib/seo";
 import { LANGUAGES, REPO_CATEGORIES, REPO_PERIODS, searchRepos, type Repo, type RepoCategory, type RepoPeriod } from "@/lib/sources/github";
 
 // Filters live in the PATH (/repos/mcp/month/python), not the query string, so every view is an ISR page
@@ -31,7 +32,7 @@ export async function ReposView(filters: Filters) {
   return (
     <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Trending repos</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{repoSeo(filters.category, filters.period, filters.language).title}</h1>
         <p className="mt-1 text-sm text-muted">
           GitHub has no trending API, so “new” = repos created in that window, ranked by stars; “popular &amp; active” = most-starred repos pushed this week.
         </p>

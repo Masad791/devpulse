@@ -4,7 +4,10 @@ import { BLUESKY_HANDLES, MASTODON_SERVERS } from "@/lib/sources/social";
 import { getBuzz } from "@/lib/feed";
 
 export const revalidate = 120;
-export const metadata: Metadata = { title: "Buzz — what engineers are saying" };
+export const metadata: Metadata = {
+  title: "What Engineers Are Saying on Bluesky & Mastodon",
+  description: "Live posts from well-known software engineers on Bluesky and trending posts from tech Mastodon servers, ranked by engagement.",
+};
 
 export default async function BuzzPage() {
   const buzz = await getBuzz();

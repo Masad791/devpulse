@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { FeedView } from "@/components/feed-view";
 import { MAX_PAGES } from "@/lib/pipeline";
+import { NOINDEX } from "@/lib/seo";
 import { CATEGORIES, isCategory } from "@/lib/types";
 
 export const revalidate = 300;
@@ -22,7 +23,8 @@ function parse(topic: string, page: string) {
 export async function generateMetadata({ params }: PageProps<"/[topic]/[page]">): Promise<Metadata> {
   const { topic, page } = await params;
   const label = isCategory(topic) ? CATEGORIES[topic] : "Top stories";
-  return { title: `${label} · page ${page}` };
+  // These pages reshuffle every few minutes, so what Google indexed would be gone when someone clicks.
+  return { title: `${label} · page ${page}`, robots: NOINDEX };
 }
 
 export default async function TopicPageN({ params }: PageProps<"/[topic]/[page]">) {

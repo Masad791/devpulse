@@ -4,7 +4,7 @@ import { getTermTrends } from "@/lib/feed";
 import type { TermTrend } from "@/lib/trends";
 
 export const revalidate = 1800;
-export const metadata: Metadata = { title: "Trend radar", description: "Which technologies developers are writing about more (or less) this week." };
+export const metadata: Metadata = { title: "Trending Technologies: What Developers Write About", description: "Which technologies developers are writing about more (or less) this week." };
 
 export default async function TrendsPage() {
   const { trends, fromHistory, articles, generatedAt } = await getTermTrends();

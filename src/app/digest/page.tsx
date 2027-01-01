@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getMostRead, getReleases, getTermTrends, getWeek } from "@/lib/feed";
 import { count } from "@/lib/format";
+import { JsonLd } from "@/components/json-ld";
+import { collectionPage } from "@/lib/json-ld";
 import { isoWeek } from "@/lib/rss";
 import { CATEGORIES, type Article, type Category } from "@/lib/types";
 
 export const revalidate = 1800;
 export const metadata: Metadata = {
-  title: "Weekly digest",
-  description: "The week in tech for builders: top stories per topic, rising technologies and new releases.",
-  alternates: { types: { "application/rss+xml": [{ url: "/digest/rss.xml", title: "DevPulse weekly digest" }] } },
+  title: "Weekly Developer News Digest: Top 10 Tech Stories",
+  description: "The week in tech for developers: the 10 most popular stories, the best per topic, rising technologies and new releases.",
+  alternates: { canonical: "./", types: { "application/rss+xml": [{ url: "/digest/rss.xml", title: "DevPulse weekly digest" }] } },
 };
 
 export default async function DigestPage() {
@@ -20,6 +22,7 @@ export default async function DigestPage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-10 px-4 py-8">
+      <JsonLd data={collectionPage("This week in tech", "/digest", articles.slice(0, 10))} />
       <header>
         <p className="font-mono text-xs text-accent">{isoWeek(new Date(now))}</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">This week in tech</h1>

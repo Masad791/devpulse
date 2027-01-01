@@ -5,7 +5,7 @@ import { WATCHED } from "@/lib/sources/releases";
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
-  title: "Release radar",
+  title: "Latest Releases of Developer Tools & Frameworks",
   description: "The latest releases of the frameworks, runtimes, AI tools and infrastructure developers use.",
 };
 

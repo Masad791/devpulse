@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { parseRepoPath, ReposView } from "@/components/repos-view";
-import { REPO_CATEGORIES } from "@/lib/sources/github";
+import { parseRepoPath, reposHref, ReposView } from "@/components/repos-view";
+import { NOINDEX, repoSeo } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -12,7 +12,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/repos/[...filters]">): Promise<Metadata> {
   const filters = parseRepoPath((await params).filters);
-  return filters ? { title: `${REPO_CATEGORIES[filters.category].label} — trending repos` } : {};
+  if (!filters) return {};
+  return {
+    ...repoSeo(filters.category, filters.period, filters.language),
+    alternates: { canonical: reposHref(filters) }, // /repos/all/week and /repos/mcp are other spellings of the same page
+    robots: filters.language ? NOINDEX : undefined,
+  };
 }
 
 export default async function FilteredReposPage({ params }: PageProps<"/repos/[...filters]">) {

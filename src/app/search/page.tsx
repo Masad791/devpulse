@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { ArticleList } from "@/components/article-list";
 import { param } from "@/components/filters";
 import { searchArticles } from "@/lib/feed";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Search" };
+export const metadata: Metadata = { title: "Search", robots: NOINDEX };
 
 export default async function SearchPage({ searchParams }: PageProps<"/search">) {
   const q = (param((await searchParams).q) ?? "").slice(0, 100);
